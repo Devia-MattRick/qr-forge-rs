@@ -23,6 +23,8 @@ pub struct VectorScene {
     pub qr_eyes_layer: String,
     /// Isolated sanitized center logo layer.
     pub logo_layer: String,
+    /// Optional sanitized corner badge layer.
+    pub corner_badge_layer: String,
     /// Parametric CTA banner and text layer.
     pub cta_layer: String,
     /// Optional diagnostic overlay layer (`--debug-overlay`).
@@ -75,6 +77,7 @@ impl VectorScene {
             &self.qr_modules_layer,
             &self.qr_eyes_layer,
             &self.logo_layer,
+            &self.corner_badge_layer,
             &self.cta_layer,
             &self.debug_overlay_layer,
         ] {

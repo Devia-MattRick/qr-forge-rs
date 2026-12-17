@@ -1,0 +1,45 @@
+[meta]
+id = "calisto-instagram"
+description = "Calisto Design square QR for Instagram: soft botanical charcoal-plum palette, rounded modules, centered circular Calisto Design logo, and Instagram corner badge"
+
+[palette]
+foreground = "#241E28"
+foreground_gradient_end = "#594358"
+gradient_angle_deg = 135.0
+background = "#FFFFFF"
+eye_outer_color = "#241E28"
+eye_inner_color = "#6E4F6B"
+allow_inverted = false
+
+[geometry]
+module_style = "rounded"
+module_radius_ratio = 0.36
+eye_outer_style = "rounded"
+eye_inner_style = "dot"
+quiet_zone_modules = 4
+min_qr_version = 4
+
+[logo]
+enabled = true
+path = "logos/brands/calisto-design/logo.png"
+max_area_ratio = 0.16
+padding_modules = 1
+container_shape = "circle"
+container_bg = "#FFFFFF"
+
+[frame]
+template = "minimal-border"
+border_color = "#D8C6D6"
+cta_bg_color = "#241E28"
+cta_text_color = "#FFFFFF"
+font_path = "fonts/Inter-SemiBold.ttf"
+default_cta = "@CALISTODESIGNN"
+corner_radius_px = 36
+corner_badge_path = "logos/social/instagram.svg"
+corner_badge_shape = "circle"
+corner_badge_bg = "#FFFFFF"
+corner_badge_size_px = 136
+
+[output_defaults]
+embed_hyperlink = true
+raster_size_px = 1024

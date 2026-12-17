@@ -147,24 +147,14 @@ impl SandboxEnv {
         Ok(summaries)
     }
 
-    /// Lists relative asset filenames inside a subdirectory of `--assets-dir` (e.g. `logos` or `fonts`).
+    /// Lists relative asset filenames inside a subdirectory of `--assets-dir` (e.g. `logos` or `fonts`),
+    /// walking nested subdirectories up to 3 levels deep without following symlinks.
     pub fn list_assets_in(&self, subdir: &str) -> Vec<String> {
         let Ok(dir) = self.assets_dir.open_dir(subdir) else {
             return Vec::new();
         };
-        let Ok(entries) = dir.entries() else {
-            return Vec::new();
-        };
         let mut names = Vec::new();
-        for entry_res in entries {
-            if let Ok(entry) = entry_res
-                && let Ok(ft) = entry.file_type()
-                && ft.is_file()
-                && let Some(name) = entry.file_name().to_str()
-            {
-                names.push(format!("{subdir}/{name}"));
-            }
-        }
+        collect_assets_recursive(&dir, subdir, 0, &mut names);
         names.sort();
         names
     }
@@ -391,6 +381,38 @@ fn read_bounded_file(dir: &Dir, rel_path: &str, max_bytes: usize) -> Result<Vec<
     }
 
     Ok(buf)
+}
+
+const MAX_ASSET_WALK_DEPTH: usize = 3;
+
+fn collect_assets_recursive(dir: &Dir, prefix: &str, depth: usize, out: &mut Vec<String>) {
+    let Ok(entries) = dir.entries() else {
+        return;
+    };
+    for entry_res in entries {
+        let Ok(entry) = entry_res else {
+            continue;
+        };
+        let Ok(ft) = entry.file_type() else {
+            continue;
+        };
+        if ft.is_symlink() {
+            continue;
+        }
+        let file_name = entry.file_name();
+        let Some(name) = file_name.to_str() else {
+            continue;
+        };
+        let rel = format!("{prefix}/{name}");
+        if ft.is_file() {
+            out.push(rel);
+        } else if ft.is_dir()
+            && depth < MAX_ASSET_WALK_DEPTH
+            && let Ok(child) = dir.open_dir(name)
+        {
+            collect_assets_recursive(&child, &rel, depth + 1, out);
+        }
+    }
 }
 
 fn sanitize_path_for_error(raw: &str) -> String {

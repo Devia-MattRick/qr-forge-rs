@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1060" width="1240" height="1060">
+  <rect width="1240" height="1060" fill="#FBF8F5"/>
+  <!-- Top-left lavender botanical flower -->
+  <g transform="translate(75 85)" opacity="0.62">
+    <circle cx="78" cy="-45" r="70" fill="#E2D4E0"/>
+    <circle cx="0" cy="-90" r="70" fill="#E2D4E0"/>
+    <circle cx="-78" cy="-45" r="70" fill="#E2D4E0"/>
+    <circle cx="-78" cy="45" r="70" fill="#E2D4E0"/>
+    <circle cx="0" cy="90" r="70" fill="#E2D4E0"/>
+    <circle cx="78" cy="45" r="70" fill="#E2D4E0"/>
+    <circle cx="82" cy="-42" r="64" fill="none" stroke="#8C7E8A" stroke-width="2"/>
+    <circle cx="4" cy="-86" r="64" fill="none" stroke="#8C7E8A" stroke-width="2"/>
+    <circle cx="-74" cy="-42" r="64" fill="none" stroke="#8C7E8A" stroke-width="2"/>
+    <circle cx="-74" cy="48" r="64" fill="none" stroke="#8C7E8A" stroke-width="2"/>
+    <circle cx="4" cy="94" r="64" fill="none" stroke="#8C7E8A" stroke-width="2"/>
+    <circle cx="82" cy="48" r="64" fill="none" stroke="#8C7E8A" stroke-width="2"/>
+    <circle cx="0" cy="0" r="35" fill="#D6C2AC"/>
+  </g>
+  <!-- Top-right peach botanical flower -->
+  <g transform="translate(1160 95)" opacity="0.62">
+    <circle cx="86" cy="-50" r="76" fill="#F4E1D2"/>
+    <circle cx="0" cy="-99" r="76" fill="#F4E1D2"/>
+    <circle cx="-86" cy="-50" r="76" fill="#F4E1D2"/>
+    <circle cx="-86" cy="50" r="76" fill="#F4E1D2"/>
+    <circle cx="0" cy="99" r="76" fill="#F4E1D2"/>
+    <circle cx="86" cy="50" r="76" fill="#F4E1D2"/>
+    <circle cx="90" cy="-46" r="70" fill="none" stroke="#96867A" stroke-width="2"/>
+    <circle cx="4" cy="-95" r="70" fill="none" stroke="#96867A" stroke-width="2"/>
+    <circle cx="-82" cy="-46" r="70" fill="none" stroke="#96867A" stroke-width="2"/>
+    <circle cx="-82" cy="54" r="70" fill="none" stroke="#96867A" stroke-width="2"/>
+    <circle cx="4" cy="103" r="70" fill="none" stroke="#96867A" stroke-width="2"/>
+    <circle cx="90" cy="54" r="70" fill="none" stroke="#96867A" stroke-width="2"/>
+    <circle cx="0" cy="0" r="38" fill="#D6C2AC"/>
+  </g>
+  <!-- Bottom-left sage botanical flower -->
+  <g transform="translate(85 980)" opacity="0.62">
+    <circle cx="83" cy="-48" r="74" fill="#DDE4D5"/>
+    <circle cx="0" cy="-96" r="74" fill="#DDE4D5"/>
+    <circle cx="-83" cy="-48" r="74" fill="#DDE4D5"/>
+    <circle cx="-83" cy="48" r="74" fill="#DDE4D5"/>
+    <circle cx="0" cy="96" r="74" fill="#DDE4D5"/>
+    <circle cx="83" cy="48" r="74" fill="#DDE4D5"/>
+    <circle cx="87" cy="-44" r="68" fill="none" stroke="#828C7C" stroke-width="2"/>
+    <circle cx="4" cy="-92" r="68" fill="none" stroke="#828C7C" stroke-width="2"/>
+    <circle cx="-79" cy="-44" r="68" fill="none" stroke="#828C7C" stroke-width="2"/>
+    <circle cx="-79" cy="52" r="68" fill="none" stroke="#828C7C" stroke-width="2"/>
+    <circle cx="4" cy="100" r="68" fill="none" stroke="#828C7C" stroke-width="2"/>
+    <circle cx="87" cy="52" r="68" fill="none" stroke="#828C7C" stroke-width="2"/>
+    <circle cx="0" cy="0" r="37" fill="#D6C2AC"/>
+  </g>
+  <!-- Bottom-right powder-blue botanical flower -->
+  <g transform="translate(1160 985)" opacity="0.62">
+    <circle cx="75" cy="-43" r="67" fill="#CDD9E5"/>
+    <circle cx="0" cy="-87" r="67" fill="#CDD9E5"/>
+    <circle cx="-75" cy="-43" r="67" fill="#CDD9E5"/>
+    <circle cx="-75" cy="43" r="67" fill="#CDD9E5"/>
+    <circle cx="0" cy="87" r="67" fill="#CDD9E5"/>
+    <circle cx="75" cy="43" r="67" fill="#CDD9E5"/>
+    <circle cx="79" cy="-40" r="61" fill="none" stroke="#7C8894" stroke-width="2"/>
+    <circle cx="4" cy="-83" r="61" fill="none" stroke="#7C8894" stroke-width="2"/>
+    <circle cx="-71" cy="-40" r="61" fill="none" stroke="#7C8894" stroke-width="2"/>
+    <circle cx="-71" cy="47" r="61" fill="none" stroke="#7C8894" stroke-width="2"/>
+    <circle cx="4" cy="91" r="61" fill="none" stroke="#7C8894" stroke-width="2"/>
+    <circle cx="79" cy="47" r="61" fill="none" stroke="#7C8894" stroke-width="2"/>
+    <circle cx="0" cy="0" r="34" fill="#D6C2AC"/>
+  </g>
+</svg>

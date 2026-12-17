@@ -390,6 +390,26 @@ pub struct FrameConfig {
     /// Outer frame corner radius in pixels (reference 1024px canvas).
     #[serde(default)]
     pub corner_radius_px: u32,
+    /// Optional relative path to a corner badge asset inside `--assets-dir` (rendered in the bottom-right corner).
+    #[serde(default)]
+    pub corner_badge_path: Option<String>,
+    /// Backing container shape for the optional corner badge.
+    #[serde(default = "default_corner_badge_shape")]
+    pub corner_badge_shape: LogoContainerShape,
+    /// Backing container fill color for the optional corner badge.
+    #[serde(default = "default_white")]
+    pub corner_badge_bg: RgbColor,
+    /// Corner badge size in reference 1024px canvas pixels (`64..=180`, default `128`).
+    #[serde(default = "default_corner_badge_size")]
+    pub corner_badge_size_px: u32,
+}
+
+const fn default_corner_badge_shape() -> LogoContainerShape {
+    LogoContainerShape::Circle
+}
+
+const fn default_corner_badge_size() -> u32 {
+    128
 }
 
 const fn default_border() -> RgbColor {
@@ -652,6 +672,20 @@ impl ValidatedSpec {
             return Err(CoreError::InvalidConfig {
                 field: "cta_text",
                 reason: "CTA text must be at most 64 bytes".to_owned(),
+            });
+        }
+        if frame
+            .corner_badge_path
+            .as_deref()
+            .is_some_and(|p| !p.trim().is_empty())
+            && !(64..=180).contains(&frame.corner_badge_size_px)
+        {
+            return Err(CoreError::InvalidConfig {
+                field: "frame.corner_badge_size_px",
+                reason: format!(
+                    "corner_badge_size_px must be within 64..=180 (got {})",
+                    frame.corner_badge_size_px
+                ),
             });
         }
 

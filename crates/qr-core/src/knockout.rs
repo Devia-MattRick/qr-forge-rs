@@ -196,6 +196,10 @@ mod tests {
                 font_path: None,
                 default_cta: String::new(),
                 corner_radius_px: 0,
+                corner_badge_path: None,
+                corner_badge_shape: LogoContainerShape::Circle,
+                corner_badge_bg: RgbColor::new(255, 255, 255),
+                corner_badge_size_px: 128,
             },
             output_defaults: OutputDefaults {
                 embed_hyperlink: true,

@@ -1,0 +1,45 @@
+[meta]
+id = "calisto-whatsapp"
+description = "Calisto Design square QR for WhatsApp: soft botanical charcoal-sage palette, rounded modules, centered circular Calisto Design logo, and WhatsApp corner badge"
+
+[palette]
+foreground = "#1A2420"
+foreground_gradient_end = "#29473A"
+gradient_angle_deg = 135.0
+background = "#FFFFFF"
+eye_outer_color = "#1A2420"
+eye_inner_color = "#1F573F"
+allow_inverted = false
+
+[geometry]
+module_style = "rounded"
+module_radius_ratio = 0.36
+eye_outer_style = "rounded"
+eye_inner_style = "dot"
+quiet_zone_modules = 4
+min_qr_version = 4
+
+[logo]
+enabled = true
+path = "logos/brands/calisto-design/logo.png"
+max_area_ratio = 0.14
+padding_modules = 1
+container_shape = "circle"
+container_bg = "#FFFFFF"
+
+[frame]
+template = "minimal-border"
+border_color = "#C8D6C7"
+cta_bg_color = "#1F2924"
+cta_text_color = "#FFFFFF"
+font_path = "fonts/Inter-SemiBold.ttf"
+default_cta = "WHATSAPP"
+corner_radius_px = 36
+corner_badge_path = "logos/social/whatsapp.svg"
+corner_badge_shape = "circle"
+corner_badge_bg = "#FFFFFF"
+corner_badge_size_px = 128
+
+[output_defaults]
+embed_hyperlink = true
+raster_size_px = 1024

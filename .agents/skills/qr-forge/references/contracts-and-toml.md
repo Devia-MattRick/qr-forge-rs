@@ -165,6 +165,10 @@ cta_text_color = "#FFFFFF"
 font_path = "fonts/Inter-SemiBold.ttf"  # Relativo a --assets-dir (fallback: Inter embebida)
 default_cta = "ESCANEAR"                # Máx. 64 bytes, sin chars de control
 corner_radius_px = 28
+corner_badge_path = "logos/social/instagram.svg"  # Opcional: badge en esquina inferior derecha
+corner_badge_shape = "circle"                     # none | square | circle | squircle (default: circle)
+corner_badge_bg = "#FFFFFF"                       # Color de fondo del badge (default: #FFFFFF)
+corner_badge_size_px = 128                        # 64..=180 px en lienzo 1024px (default: 128)
 
 [output_defaults]
 embed_hyperlink = true                  # Envuelve SVG interactivo en <a href="...">

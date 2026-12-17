@@ -18,6 +18,7 @@ pub fn build_scene(
     spec: &ValidatedSpec,
     layout: &EncodedLayout,
     logo: Option<&SanitizedLogo>,
+    corner_badge: Option<&SanitizedLogo>,
     debug_overlay: bool,
     font_family: &str,
 ) -> VectorScene {
@@ -53,6 +54,7 @@ pub fn build_scene(
         &fg_fill,
     );
     let logo_layer = build_logo_layer(layout, logo, matrix_origin_x, matrix_origin_y, mod_px);
+    let corner_badge_layer = build_corner_badge_layer(spec, corner_badge, canvas_w, canvas_h);
     let cta_layer = build_cta_layer(spec, cta_band, font_family);
     let debug_overlay_layer = if debug_overlay {
         build_debug_overlay(
@@ -85,6 +87,7 @@ pub fn build_scene(
         qr_modules_layer,
         qr_eyes_layer,
         logo_layer,
+        corner_badge_layer,
         cta_layer,
         debug_overlay_layer,
         hyperlink,
@@ -403,6 +406,38 @@ fn build_logo_layer(
     format!(
         "  <g id=\"logo-layer\">\n\
          \x20   <image x=\"{lx:.2}\" y=\"{ly:.2}\" width=\"{lw:.2}\" height=\"{lh:.2}\" href=\"{}\" preserveAspectRatio=\"xMidYMid meet\"/>\n\
+         \x20 </g>\n",
+        sanitized.data_uri
+    )
+}
+
+fn build_corner_badge_layer(
+    spec: &ValidatedSpec,
+    badge: Option<&SanitizedLogo>,
+    canvas_w: f64,
+    canvas_h: f64,
+) -> String {
+    let Some(sanitized) = badge else {
+        return String::new();
+    };
+    let size = f64::from(spec.frame.corner_badge_size_px.clamp(64, 180));
+    let margin = 20.0;
+    let bx = canvas_w - size - margin;
+    let by = canvas_h - size - margin;
+    let cx = bx + size * 0.5;
+    let cy = by + size * 0.5;
+    let ring_r = size * 0.5 + 6.0;
+    let bg = spec.frame.corner_badge_bg.to_hex();
+    let border = spec.frame.border_color.to_hex();
+    let inset = 8.0;
+    let img_x = bx + inset;
+    let img_y = by + inset;
+    let img_size = (size - 2.0 * inset).max(16.0);
+
+    format!(
+        "  <g id=\"corner-badge-layer\">\n\
+         \x20   <circle cx=\"{cx:.2}\" cy=\"{cy:.2}\" r=\"{ring_r:.2}\" fill=\"{bg}\" stroke=\"{border}\" stroke-width=\"6\"/>\n\
+         \x20   <image x=\"{img_x:.2}\" y=\"{img_y:.2}\" width=\"{img_size:.2}\" height=\"{img_size:.2}\" href=\"{}\" preserveAspectRatio=\"xMidYMid meet\"/>\n\
          \x20 </g>\n",
         sanitized.data_uri
     )

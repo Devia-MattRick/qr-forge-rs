@@ -50,18 +50,27 @@ qr-forge-rs/
 ├── rust-toolchain.toml         # Toolchain fijada: 1.100.1
 ├── deny.toml                   # Auditoría supply chain (licencias, bans, advisories)
 ├── AGENTS.md                   # Contrato inmutable para agentes que modifiquen código
-├── brands/                     # Perfiles declarativos de marca (*.toml)
+├── brands/                     # Perfiles declarativos planos (*.toml, prefijo por marca)
 │   ├── default.toml            # Minimalista alto contraste sin logo ni marco
-│   └── acme-corporate.toml     # Tarjeta blanca, gradiente azul, logo SVG y CTA inferior
+│   ├── acme-corporate.toml     # Tarjeta blanca, gradiente azul, logo SVG y CTA inferior
+│   ├── deviacrm.toml           # Perfil oficial DeviaCRM
+│   └── calisto-*.toml          # Perfiles de cliente (prefijo `<marca>-<canal>.toml`)
 ├── assets/
 │   ├── fonts/Inter-SemiBold.ttf # Fuente OFL embebida en el binario vía include_bytes!
-│   └── logos/                  # Logos aprobados (acme-mark.svg, acme-mark.png)
+│   ├── logos/
+│   │   ├── acme-mark.{svg,png} # Fixtures de tests
+│   │   ├── social/             # Íconos externos reutilizables (instagram.svg, whatsapp.svg, ...)
+│   │   └── brands/<marca>/     # Logos y activos propios de cada cliente (calisto-design/, deviacrm/)
+│   └── backgrounds/<marca>/    # Fondos vectoriales y motivos reutilizables por marca
+├── out/<marca>/                # Entregables finales agrupados por cliente
 ├── crates/
 │   ├── qr-core/                # 0 I/O: WCAG 2.1, UrlPolicy, AnnotatedMatrix, knockout, ValidatedSpec
 │   ├── qr-render/              # VectorScene dual, AssetSanitizer, FontRegistry, resvg/tiny-skia
 │   ├── qr-verify/              # Dual-engine rqrr + rxing + VerifiedArtifacts (constructor privado)
 │   └── qr-app/                 # Binario `qr-forge`: sandbox cap-std, 2PC, CLI clap, MCP rmcp 3.15
-├── scripts/audit_gate.py       # Quality Gate consolidado de 7 compuertas (fmt/doc/clippy/test/deny/scan)
+├── scripts/
+│   ├── audit_gate.py           # Quality Gate consolidado de 7 compuertas (fmt/doc/clippy/test/deny/scan)
+│   └── compose_dual_card.py    # Compositor reutilizable de tarjetas horizontales simétricas dual-QR
 └── tests/TEST.md               # Plan de pruebas (Parte 1) y evidencia 100 % PASS (Parte 2)
 ```
 
@@ -161,9 +170,13 @@ En MCP, los errores de dominio retornan `isError: true` en `CallToolResult` (no 
 
 ---
 
-## 7. Extensión y Desarrollo en el Repositorio
+## 7. Extensión, Biblioteca de Assets y Desarrollo en el Repositorio
 
-- **Agregar una nueva marca:** Crear `brands/<id>.toml` siguiendo el esquema de [`references/contracts-and-toml.md`](references/contracts-and-toml.md) y colocar logos en `assets/logos/` y fuentes en `assets/fonts/`. No requiere recompilar Rust.
+- **Convención Obligatoria de Organización de Assets y Marcas (Reutilización):**
+  - **Íconos externos/sociales reutilizables:** Guardar siempre en `assets/logos/social/<red>.svg` (ej. `instagram.svg`, `whatsapp.svg`, `tiktok.svg`, `linkedin.svg`). Antes de crear un ícono nuevo, consultar `qr_list_presets` / `assets/logos/social/` y reutilizar el existente.
+  - **Activos específicos por marca/cliente:** Guardar siempre en subcarpetas por marca: `assets/logos/brands/<marca>/` (logos, isotipos) y `assets/backgrounds/<marca>/` (fondos SVG, patrones reutilizables). `list_assets_in` escanea subdirectorios hasta 3 niveles de profundidad sin seguir symlinks.
+  - **Perfiles declarativos `brands/*.toml`:** Mantenerlos **planos** en `brands/` usando prefijo de marca (`<marca>.toml` o `<marca>-<canal>.toml`) porque `BrandId` prohíbe `/` por contrato de seguridad. Usar `corner_badge_path = "logos/social/<red>.svg"` en `[frame]` para añadir un badge de red social en la esquina inferior derecha. No requiere recompilar Rust.
+  - **Entregables generados:** Agrupar los artefactos finales de cada cliente en `out/<marca>/` (vía `--output-dir out/<marca>`). Para tarjetas horizontales simétricas dual-QR (`QR | CANAL 1` / `CANAL 2 | QR`), reutilizar `scripts/compose_dual_card.py` consumiendo siempre QRs previamente verificados por `qr-forge`.
 - **Modificar código Rust:** Seguir estrictamente [`AGENTS.md`](../../../AGENTS.md) (`forbid(unsafe_code)`, cero `.unwrap()`/`.expect()` en producción, `#[expect(lint, reason = "...")]`, `print_stdout = "deny"`, `spawn_blocking` en MCP, nunca eludir `VerifiedArtifacts`).
 - **Proactividad y Cero Conformismo (`AGENTS.md`):** Ante una solicitud que exceda las capacidades actuales del repo o de las tools, nunca responder pasivamente "no se puede" sin evaluar viabilidad técnica:
   - *Nivel 1 (Hot-Fix / Hot-Develop inmediato):* Si basta un ajuste quirúrgico sin regresiones ni nuevas dependencias, justificarlo, implementarlo y certificarlo con `python scripts/audit_gate.py`.

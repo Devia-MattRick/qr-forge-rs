@@ -494,6 +494,10 @@ mod tests {
                 font_path: None,
                 default_cta: "SCAN ME".to_owned(),
                 corner_radius_px: 28,
+                corner_badge_path: None,
+                corner_badge_shape: LogoContainerShape::Circle,
+                corner_badge_bg: RgbColor::new(255, 255, 255),
+                corner_badge_size_px: 128,
             },
             output_defaults: OutputDefaults {
                 embed_hyperlink: true,
@@ -509,7 +513,7 @@ mod tests {
         let payload = "https://example.com/qr-forge-verify";
         let spec = ValidatedSpec::build(payload, &profile, &QrOverrides::default()).unwrap();
         let layout = encode_and_layout(&spec).unwrap();
-        let scene = build_scene(&spec, &layout, None, false, fonts.default_family());
+        let scene = build_scene(&spec, &layout, None, None, false, fonts.default_family());
         let rendered = render_artifacts(
             &scene,
             spec.raster_size_px,

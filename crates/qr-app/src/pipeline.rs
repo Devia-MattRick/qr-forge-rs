@@ -199,14 +199,8 @@ impl AppEngine {
                     reason: "logo enabled without path".to_owned(),
                 })
             })?;
-            let logo_bytes = self.sandbox.read_asset(rel_logo)?;
-            let raw_asset = RawLogoAsset {
-                hint_name: rel_logo.to_owned(),
-                bytes: logo_bytes,
-            };
-            Some(self.sanitizer.sanitize(
-                &raw_asset,
-                512,
+            Some(self.sanitize_asset(
+                rel_logo,
                 spec.logo.container_shape,
                 spec.logo.container_bg,
             )?)
@@ -214,11 +208,26 @@ impl AppEngine {
             None
         };
 
+        let sanitized_corner_badge = match spec
+            .frame
+            .corner_badge_path
+            .as_deref()
+            .filter(|p| !p.trim().is_empty())
+        {
+            Some(rel_badge) => Some(self.sanitize_asset(
+                rel_badge,
+                spec.frame.corner_badge_shape,
+                spec.frame.corner_badge_bg,
+            )?),
+            None => None,
+        };
+
         let font_family = self.fonts.resolve_family(spec.frame.font_path.as_deref());
         let scene = build_scene(
             &spec,
             &layout,
             sanitized_logo.as_ref(),
+            sanitized_corner_badge.as_ref(),
             debug_overlay,
             font_family,
         );
@@ -288,5 +297,19 @@ impl AppEngine {
             file_path: req.file_path.clone(),
             report,
         })
+    }
+
+    fn sanitize_asset(
+        &self,
+        rel_path: &str,
+        shape: qr_core::spec::LogoContainerShape,
+        bg: qr_core::color::RgbColor,
+    ) -> Result<qr_render::sanitizer::SanitizedLogo, AppError> {
+        let bytes = self.sandbox.read_asset(rel_path)?;
+        let raw_asset = RawLogoAsset {
+            hint_name: rel_path.to_owned(),
+            bytes,
+        };
+        Ok(self.sanitizer.sanitize(&raw_asset, 512, shape, bg)?)
     }
 }

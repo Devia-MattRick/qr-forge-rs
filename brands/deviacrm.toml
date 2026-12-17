@@ -21,7 +21,7 @@ min_qr_version = 4
 
 [logo]
 enabled = true
-path = "logos/deviacrm-icon.png"
+path = "logos/brands/deviacrm/icon.png"
 max_area_ratio = 0.15
 padding_modules = 1
 container_shape = "squircle"
