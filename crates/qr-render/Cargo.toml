@@ -1,0 +1,27 @@
+[package]
+name = "qr-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["native-io"]
+native-io = []
+wasm = []
+
+[dependencies]
+base64.workspace = true
+image.workspace = true
+qr-core.workspace = true
+quick_cache.workspace = true
+resvg.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+insta.workspace = true

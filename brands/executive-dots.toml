@@ -1,0 +1,40 @@
+[meta]
+id = "executive-dots"
+description = "Executive minimal-border QR with slate-to-indigo gradient, dot modules, and circular eyes for personal/LinkedIn cards"
+
+[palette]
+foreground = "#0F172A"
+foreground_gradient_end = "#4338CA"
+gradient_angle_deg = 135.0
+background = "#F8FAFC"
+eye_outer_color = "#0F172A"
+eye_inner_color = "#4338CA"
+allow_inverted = false
+
+[geometry]
+module_style = "dots"
+module_radius_ratio = 0.5
+eye_outer_style = "circle"
+eye_inner_style = "dot"
+quiet_zone_modules = 4
+
+[logo]
+enabled = false
+path = "logos/deviacrm-icon.png"
+max_area_ratio = 0.14
+padding_modules = 1
+container_shape = "squircle"
+container_bg = "#F8FAFC"
+
+[frame]
+template = "minimal-border"
+border_color = "#CBD5E1"
+cta_bg_color = "#0F172A"
+cta_text_color = "#F8FAFC"
+font_path = "fonts/Inter-SemiBold.ttf"
+default_cta = "LINKEDIN"
+corner_radius_px = 24
+
+[output_defaults]
+embed_hyperlink = true
+raster_size_px = 1024

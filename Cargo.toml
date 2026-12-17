@@ -1,0 +1,101 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/qr-core",
+    "crates/qr-render",
+    "crates/qr-verify",
+    "crates/qr-app",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "deny"
+rust_2018_idioms = { level = "warn", priority = -1 }
+ambiguous_negative_literals = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unreachable_pub = "warn"
+redundant_imports = "warn"
+redundant_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+unused_lifetimes = "warn"
+unexpected_cfgs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "warn"
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+missing_safety_doc = "deny"
+map_err_ignore = "deny"
+allow_attributes = "warn"
+allow_attributes_without_reason = "deny"
+large_futures = "warn"
+fn_params_excessive_bools = "warn"
+struct_excessive_bools = "warn"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_precision_loss = "allow"
+clone_on_ref_ptr = "warn"
+redundant_clone = "warn"
+dbg_macro = "deny"
+todo = "deny"
+mod_module_files = "warn"
+print_stdout = "deny"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+
+[workspace.lints.cargo]
+unused_dependencies = "deny"
+
+[workspace.dependencies]
+qr-core = { version = "1.0.0", path = "crates/qr-core" }
+qr-render = { version = "1.0.0", path = "crates/qr-render" }
+qr-verify = { version = "1.0.0", path = "crates/qr-verify" }
+
+base64 = { version = "0.23", default-features = false, features = ["std"] }
+cap-std = { version = "4.0", default-features = false }
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+insta = { version = "1.49", default-features = false, features = ["json"] }
+proptest = { version = "1.12", default-features = false, features = ["std"] }
+qrcodegen = { version = "1.8", default-features = false }
+quick_cache = { version = "0.8", default-features = false }
+rayon = { version = "1.12", default-features = false }
+resvg = { version = "0.51", default-features = false, features = ["text", "raster-images", "memmap-fonts"] }
+rmcp = { version = "3.15", default-features = false, features = ["server", "transport-io", "macros"] }
+rqrr = { version = "0.11", default-features = false }
+rxing = { version = "0.9", default-features = false, features = ["decoders", "qrcode", "encoding_rs"] }
+schemars = { version = "1.2", default-features = false, features = ["derive", "std"] }
+serde = { version = "1", default-features = false, features = ["derive", "std"] }
+serde_json = { version = "1", default-features = false, features = ["std"] }
+sha2 = { version = "0.10", default-features = false, features = ["std"] }
+tempfile = { version = "3.27", default-features = false }
+thiserror = { version = "2", default-features = false, features = ["std"] }
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "macros", "io-std", "sync", "time"] }
+toml = { version = "0.8", default-features = false, features = ["parse", "display"] }
+tracing = { version = "0.1", default-features = false, features = ["std", "attributes"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt", "json", "std"] }
+url = { version = "2", default-features = false, features = ["serde"] }
+
+# Acelera TDD de resvg/image/rxing manteniendo compilación incremental rápida en crates internos
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
+panic = "abort"
+overflow-checks = true

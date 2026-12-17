@@ -1,0 +1,40 @@
+[meta]
+id = "whatsapp-emerald"
+description = "Modern emerald fluid QR with circular eyes and top CTA badge for conversational / WhatsApp campaigns"
+
+[palette]
+foreground = "#064E3B"
+foreground_gradient_end = "#047857"
+gradient_angle_deg = 90.0
+background = "#FFFFFF"
+eye_outer_color = "#064E3B"
+eye_inner_color = "#047857"
+allow_inverted = false
+
+[geometry]
+module_style = "fluid"
+module_radius_ratio = 0.45
+eye_outer_style = "circle"
+eye_inner_style = "dot"
+quiet_zone_modules = 4
+
+[logo]
+enabled = false
+path = "logos/deviacrm-icon.png"
+max_area_ratio = 0.14
+padding_modules = 1
+container_shape = "circle"
+container_bg = "#FFFFFF"
+
+[frame]
+template = "badge-top-cta"
+border_color = "#A7F3D0"
+cta_bg_color = "#065F46"
+cta_text_color = "#FFFFFF"
+font_path = "fonts/Inter-SemiBold.ttf"
+default_cta = "WHATSAPP DIRECTO"
+corner_radius_px = 24
+
+[output_defaults]
+embed_hyperlink = true
+raster_size_px = 1024

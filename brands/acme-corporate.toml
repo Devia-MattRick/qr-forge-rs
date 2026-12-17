@@ -1,0 +1,41 @@
+[meta]
+id = "acme-corporate"
+description = "White card with rounded modules, corporate blue gradient, center logo, and bottom CTA"
+
+[palette]
+foreground = "#0F172A"
+foreground_gradient_end = "#1D4ED8"
+gradient_angle_deg = 45.0
+background = "#FFFFFF"
+eye_outer_color = "#0F172A"
+eye_inner_color = "#2563EB"
+allow_inverted = false
+
+[geometry]
+module_style = "rounded"
+module_radius_ratio = 0.35
+eye_outer_style = "rounded"
+eye_inner_style = "dot"
+quiet_zone_modules = 4
+min_qr_version = 4
+
+[logo]
+enabled = true
+path = "logos/acme-mark.svg"
+max_area_ratio = 0.15
+padding_modules = 1
+container_shape = "squircle"
+container_bg = "#FFFFFF"
+
+[frame]
+template = "card-bottom-cta"
+border_color = "#E2E8F0"
+cta_bg_color = "#0F172A"
+cta_text_color = "#FFFFFF"
+font_path = "fonts/Inter-SemiBold.ttf"
+default_cta = "ESCANEAR"
+corner_radius_px = 28
+
+[output_defaults]
+embed_hyperlink = true
+raster_size_px = 1024

@@ -1,0 +1,20 @@
+[package]
+name = "qr-verify"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+image.workspace = true
+qr-core.workspace = true
+qr-render.workspace = true
+rqrr.workspace = true
+rxing.workspace = true
+schemars.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

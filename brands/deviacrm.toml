@@ -1,0 +1,41 @@
+[meta]
+id = "deviacrm"
+description = "DeviaCRM official brand: obsidian-to-purple gradient, rounded modules, diamond eyes, DeviaCRM icon and dark CTA card"
+
+[palette]
+foreground = "#070F26"
+foreground_gradient_end = "#7B2CBF"
+gradient_angle_deg = 135.0
+background = "#FFFFFF"
+eye_outer_color = "#070F26"
+eye_inner_color = "#0369A1"
+allow_inverted = false
+
+[geometry]
+module_style = "rounded"
+module_radius_ratio = 0.38
+eye_outer_style = "rounded"
+eye_inner_style = "diamond"
+quiet_zone_modules = 4
+min_qr_version = 4
+
+[logo]
+enabled = true
+path = "logos/deviacrm-icon.png"
+max_area_ratio = 0.15
+padding_modules = 1
+container_shape = "squircle"
+container_bg = "#FFFFFF"
+
+[frame]
+template = "card-bottom-cta"
+border_color = "#CBD5E1"
+cta_bg_color = "#070F26"
+cta_text_color = "#00D4FF"
+font_path = "fonts/Inter-SemiBold.ttf"
+default_cta = "CONOCE DEVIACRM"
+corner_radius_px = 28
+
+[output_defaults]
+embed_hyperlink = true
+raster_size_px = 1024
